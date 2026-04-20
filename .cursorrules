@@ -1,0 +1,6 @@
+# Design System Principles
+- **Single Source of Truth:** All design values (colors, spacing, typography) must be derived from `src/styles/tokens/`.
+- **No Hardcoding:** Hardcoded values (hex, pixel values, rems) are strictly prohibited for properties like color, padding, margin, or font-size.
+- **Token-First Workflow:** Before adding a style, read `src/styles/tokens/_index.scss` (or the specific token files) to check for an existing semantic token.
+- **Semantic Naming:** If you cannot find a suitable token, do not invent one inside the component. Instead, propose a new semantic token in the appropriate file within `src/styles/tokens/` and then use that new token in the component.
+- **Import Strategy:** Always use `@use 'index' as *;` to access variables. Never use relative paths to import individual files.

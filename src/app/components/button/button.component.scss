@@ -1,9 +1,9 @@
-@use 'variables' as *;
+@use 'index' as *;
 
 button {
-  padding: 10px 20px;
+  padding: $spacing-sm $spacing-md;
   font-size: 16px;
-  background-color: $primary-color;
+  background-color: $btn-primary-bg;
   color: white;
   border: none;
   border-radius: 4px;

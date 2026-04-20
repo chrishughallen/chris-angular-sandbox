@@ -1,0 +1,10 @@
+// 1. Primitive Tokens (The "Ingredients")
+$color-purple-500: #6366f1;
+$color-gray-100: #f3f4f6;
+
+// 2. Functional Tokens (The "Recipes")
+// These are what your components should actually use.
+$btn-primary-bg: $color-purple-500;
+$btn-primary-text: #ffffff;
+$card-border-color: $color-purple-500;
+$card-bg-color: #ffffff;
