@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+$font-family-sans-serif: 'Montserrat', sans-serif;
+$font-family-serif: 'Playfair Display', serif;
+
+$heading-font-family: $font-family-serif;
+$body-font-family: $font-family-sans-serif;
+
+// Base size is 16px (1rem)
+$fs-xs:   0.75rem;  // 12px
+$fs-sm:   0.875rem; // 14px
+$fs-base: 1rem;     // 16px
+$fs-md:   1.125rem; // 18px
+$fs-lg:   1.25rem;  // 20px
+$fs-xl:   1.5rem;   // 24px
+$fs-2xl:  2rem;     // 32px
+$fs-3xl:  3rem;     // 48px
+
+$heading-font-size: $fs-2xl;
+$body-font-size: $fs-base;
+

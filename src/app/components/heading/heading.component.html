@@ -1,0 +1,33 @@
+@switch (tag) {
+  @case ('h1') {
+    <h1 class="heading" [ngClass]="'heading--' + color">
+      @if (text) { {{ text }} } @else { <ng-content /> }
+    </h1>
+  }
+  @case ('h2') {
+    <h2 class="heading" [ngClass]="'heading--' + color">
+      @if (text) { {{ text }} } @else { <ng-content /> }
+    </h2>
+  }
+  @case ('h3') {
+    <h3 class="heading" [ngClass]="'heading--' + color">
+      @if (text) { {{ text }} } @else { <ng-content /> }
+    </h3>
+  }
+  @case ('h4') {
+    <h4 class="heading" [ngClass]="'heading--' + color">
+      @if (text) { {{ text }} } @else { <ng-content /> }
+    </h4>
+  }
+  @case ('h5') {
+    <h5 class="heading" [ngClass]="'heading--' + color">
+      @if (text) { {{ text }} } @else { <ng-content /> }
+    </h5>
+  }
+  @case ('h6') {
+    <h6 class="heading" [ngClass]="'heading--' + color">
+      @if (text) { {{ text }} } @else { <ng-content /> }
+    </h6>
+  }
+}
+

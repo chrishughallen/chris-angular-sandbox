@@ -4,3 +4,19 @@
 - **Token-First Workflow:** Before adding a style, read `src/styles/tokens/_index.scss` (or the specific token files) to check for an existing semantic token.
 - **Semantic Naming:** If you cannot find a suitable token, do not invent one inside the component. Instead, propose a new semantic token in the appropriate file within `src/styles/tokens/` and then use that new token in the component.
 - **Import Strategy:** Always use `@use 'index' as *;` to access variables. Never use relative paths to import individual files.
+
+
+# Component vs. Recipe Decision Framework
+When implementing a feature, if a new UI element is required, evaluate it before creation:
+
+- **Create a Component (Ingredient) if:**
+  - It is a generic UI element with potential for reuse.
+  - It contains complex state, event handling, or needs to be tested in Storybook in isolation.
+  - It is a "Leaf" component (buttons, inputs, cards).
+
+- **Render Inline (Recipe Logic) if:**
+  - It is highly specific to the current context (e.g., a custom header section for a one-off landing page).
+  - It is purely structural layout (e.g., a specific grid layout for the banner).
+  - It lacks independent business logic.
+
+- **Process:** If you are unsure, ask the user: "Should this [element] be a new shared component or defined inline within the [Recipe Name]?"

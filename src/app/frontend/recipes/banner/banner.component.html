@@ -1,0 +1,11 @@
+<section [class]="bannerClass" role="region" aria-label="Promotion banner">
+  <div class="banner__content">
+    <app-heading [as]="headingAs" color="inherit" [text]="heading" />
+    <p class="banner__message">{{ message }}</p>
+  </div>
+
+  <div class="banner__cta">
+    <app-button [text]="ctaText" [scheme]="buttonScheme" />
+  </div>
+</section>
+

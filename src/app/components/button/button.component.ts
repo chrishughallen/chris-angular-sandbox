@@ -1,6 +1,13 @@
-import { Component, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Input } from '@angular/core';
+import { Component, Input } from '@angular/core';
+
+export type ButtonScheme =
+  | 'primary'
+  | 'secondary'
+  | 'accent'
+  | 'light'
+  | 'primary-outline'
+  | 'secondary-outline'
+  | 'accent-outline';
 
 @Component({
   selector: 'app-button',
@@ -11,4 +18,9 @@ import { Input } from '@angular/core';
 })
 export class ButtonComponent {
   @Input() text: string = 'Click me';
+  @Input() scheme: ButtonScheme = 'primary';
+
+  get className(): string {
+    return `btn btn--${this.scheme}`;
+  }
 }

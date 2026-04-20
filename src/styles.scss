@@ -1,3 +1,16 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'index' as *;
 
+html,
+body {
+  font-family: $body-font-family;
+  font-size: $body-font-size;
+}
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $heading-font-family;
+}

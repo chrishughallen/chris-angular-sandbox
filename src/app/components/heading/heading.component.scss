@@ -1,0 +1,25 @@
+@use 'index' as *;
+
+.heading {
+  font-family: $heading-font-family;
+  font-size: $heading-font-size;
+  margin: 0;
+  color: $heading-default-text;
+}
+
+.heading--default {
+  color: $heading-default-text;
+}
+
+.heading--primary {
+  color: $heading-primary-text;
+}
+
+.heading--muted {
+  color: $heading-muted-text;
+}
+
+.heading--inherit {
+  color: inherit;
+}
+

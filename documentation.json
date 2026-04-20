@@ -96,8 +96,125 @@
             "templateData": "<h1>Hello World!</h1>\n<app-button text=\"My Button\"></app-button>\n"
         },
         {
+            "name": "BannerComponent",
+            "id": "component-BannerComponent-1f7ab1bc0df2745463a0a923b88cc2f9a3cd5f430fe03490467c9d0acdb94b6136bf378f8361176bdcb73f7b0c3698c5f4a65dd06efeba67dacd18e2be900bbe",
+            "file": "src/app/frontend/recipes/banner/banner.component.ts",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-banner",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./banner.component.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "ctaText",
+                    "defaultValue": "'CLICK HERE'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 21,
+                    "type": "string",
+                    "decorators": []
+                },
+                {
+                    "name": "heading",
+                    "defaultValue": "'WINTER PROMO'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 19,
+                    "type": "string",
+                    "decorators": []
+                },
+                {
+                    "name": "headingAs",
+                    "defaultValue": "'h2'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 18,
+                    "type": "HeadingTag",
+                    "decorators": []
+                },
+                {
+                    "name": "message",
+                    "defaultValue": "'Right now you can save 20%'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 20,
+                    "type": "string",
+                    "decorators": []
+                },
+                {
+                    "name": "scheme",
+                    "defaultValue": "'primary'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 17,
+                    "type": "BannerScheme",
+                    "decorators": []
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "CommonModule",
+                    "type": "module"
+                },
+                {
+                    "name": "HeadingComponent",
+                    "type": "component"
+                },
+                {
+                    "name": "ButtonComponent",
+                    "type": "component"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { CommonModule } from '@angular/common';\nimport { Component, Input } from '@angular/core';\nimport { ButtonComponent } from '../../../components/button/button.component';\nimport { HeadingComponent, HeadingTag } from '../../../components/heading/heading.component';\nimport { ButtonScheme } from '../../../components/button/button.component';\n\nexport type BannerScheme = 'primary' | 'secondary' | 'accent';\n\n@Component({\n  selector: 'app-banner',\n  standalone: true,\n  imports: [CommonModule, HeadingComponent, ButtonComponent],\n  templateUrl: './banner.component.html',\n  styleUrl: './banner.component.scss',\n})\nexport class BannerComponent {\n  @Input() scheme: BannerScheme = 'primary';\n  @Input() headingAs: HeadingTag = 'h2';\n  @Input() heading: string = 'WINTER PROMO';\n  @Input() message: string = 'Right now you can save 20%';\n  @Input() ctaText: string = 'CLICK HERE';\n\n  get bannerClass(): string {\n    return `banner banner--${this.scheme}`;\n  }\n\n  get buttonScheme(): ButtonScheme {\n    return this.scheme;\n  }\n}\n\n",
+            "styleUrl": "./banner.component.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "accessors": {
+                "bannerClass": {
+                    "name": "bannerClass",
+                    "getSignature": {
+                        "name": "bannerClass",
+                        "type": "string",
+                        "returnType": "string",
+                        "line": 23
+                    }
+                },
+                "buttonScheme": {
+                    "name": "buttonScheme",
+                    "getSignature": {
+                        "name": "buttonScheme",
+                        "type": "unknown",
+                        "returnType": "ButtonScheme",
+                        "line": 27
+                    }
+                }
+            },
+            "templateData": "<section [class]=\"bannerClass\" role=\"region\" aria-label=\"Promotion banner\">\n  <div class=\"banner__content\">\n    <app-heading [as]=\"headingAs\" color=\"inherit\" [text]=\"heading\" />\n    <p class=\"banner__message\">{{ message }}</p>\n  </div>\n\n  <div class=\"banner__cta\">\n    <app-button [text]=\"ctaText\" [scheme]=\"buttonScheme\" />\n  </div>\n</section>\n\n"
+        },
+        {
             "name": "ButtonComponent",
-            "id": "component-ButtonComponent-572825c2cb56ff5d744cfc93a29874a813e68108b6b4f55e89c3b1d6384e5c95c2b4e0ee4c2aac7b12d4144eb324f5008a8ca987706c6f0c3e79b8aad93d674f",
+            "id": "component-ButtonComponent-c8a797304363f2df051a75363d963d228b5c0fa0187713e008a470dda3453d01da4133fbf8d218eca1689ff13747dea9f67849ab8b2b16dcbc38e8b2fe0d7567",
             "file": "src/app/components/button/button.component.ts",
             "encapsulation": [],
             "entryComponents": [],
@@ -114,11 +231,20 @@
             "hostDirectives": [],
             "inputsClass": [
                 {
+                    "name": "scheme",
+                    "defaultValue": "'primary'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 20,
+                    "type": "ButtonScheme",
+                    "decorators": []
+                },
+                {
                     "name": "text",
                     "defaultValue": "'Click me'",
                     "deprecated": false,
                     "deprecationMessage": "",
-                    "line": 13,
+                    "line": 19,
                     "type": "string",
                     "decorators": []
                 }
@@ -135,13 +261,96 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { Component, input } from '@angular/core';\nimport { CommonModule } from '@angular/common';\nimport { Input } from '@angular/core';\n\n@Component({\n  selector: 'app-button',\n  imports: [],\n  templateUrl: './button.component.html',\n  styleUrl: './button.component.scss',\n  standalone: true\n})\nexport class ButtonComponent {\n  @Input() text: string = 'Click me';\n}\n",
+            "sourceCode": "import { Component, Input } from '@angular/core';\n\nexport type ButtonScheme =\n  | 'primary'\n  | 'secondary'\n  | 'accent'\n  | 'primary-outline'\n  | 'secondary-outline'\n  | 'accent-outline';\n\n@Component({\n  selector: 'app-button',\n  imports: [],\n  templateUrl: './button.component.html',\n  styleUrl: './button.component.scss',\n  standalone: true\n})\nexport class ButtonComponent {\n  @Input() text: string = 'Click me';\n  @Input() scheme: ButtonScheme = 'primary';\n\n  get className(): string {\n    return `btn btn--${this.scheme}`;\n  }\n}\n",
             "styleUrl": "./button.component.scss",
             "assetsDirs": [],
             "styleUrlsData": "",
             "stylesData": "",
             "extends": [],
-            "templateData": "<button>{{ text }}</button>\n"
+            "accessors": {
+                "className": {
+                    "name": "className",
+                    "getSignature": {
+                        "name": "className",
+                        "type": "string",
+                        "returnType": "string",
+                        "line": 22
+                    }
+                }
+            },
+            "templateData": "<button type=\"button\" [class]=\"className\">{{ text }}</button>\n"
+        },
+        {
+            "name": "HeadingComponent",
+            "id": "component-HeadingComponent-7be1cb8a7a416d9a457aa50dc424e509837a916c133b49cf60661148372856eae248049476e9540c84cf9a96f9cd94fd69237d7d6b53f8350eaffff0ea6df32e",
+            "file": "src/app/components/heading/heading.component.ts",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-heading",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./heading.component.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "as",
+                    "defaultValue": "'h2'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 15,
+                    "type": "HeadingTag",
+                    "decorators": []
+                },
+                {
+                    "name": "color",
+                    "defaultValue": "'default'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 16,
+                    "type": "HeadingColor",
+                    "decorators": []
+                },
+                {
+                    "name": "text",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n\nOptional convenience for simple headings.\nIf omitted, the component renders projected content.\n",
+                    "description": "<p>Optional convenience for simple headings.\nIf omitted, the component renders projected content.</p>\n",
+                    "line": 22,
+                    "type": "string",
+                    "decorators": []
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "CommonModule",
+                    "type": "module"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { CommonModule } from '@angular/common';\nimport { Component, Input } from '@angular/core';\n\nexport type HeadingTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';\nexport type HeadingColor = 'default' | 'primary' | 'muted' | 'inherit';\n\n@Component({\n  selector: 'app-heading',\n  standalone: true,\n  imports: [CommonModule],\n  templateUrl: './heading.component.html',\n  styleUrl: './heading.component.scss',\n})\nexport class HeadingComponent {\n  @Input('as') tag: HeadingTag = 'h2';\n  @Input() color: HeadingColor = 'default';\n\n  /**\n   * Optional convenience for simple headings.\n   * If omitted, the component renders projected content.\n   */\n  @Input() text?: string;\n}\n\n",
+            "styleUrl": "./heading.component.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "templateData": "@switch (tag) {\n  @case ('h1') {\n    <h1 class=\"heading\" [ngClass]=\"'heading--' + color\">\n      @if (text) { {{ text }} } @else { <ng-content /> }\n    </h1>\n  }\n  @case ('h2') {\n    <h2 class=\"heading\" [ngClass]=\"'heading--' + color\">\n      @if (text) { {{ text }} } @else { <ng-content /> }\n    </h2>\n  }\n  @case ('h3') {\n    <h3 class=\"heading\" [ngClass]=\"'heading--' + color\">\n      @if (text) { {{ text }} } @else { <ng-content /> }\n    </h3>\n  }\n  @case ('h4') {\n    <h4 class=\"heading\" [ngClass]=\"'heading--' + color\">\n      @if (text) { {{ text }} } @else { <ng-content /> }\n    </h4>\n  }\n  @case ('h5') {\n    <h5 class=\"heading\" [ngClass]=\"'heading--' + color\">\n      @if (text) { {{ text }} } @else { <ng-content /> }\n    </h5>\n  }\n  @case ('h6') {\n    <h6 class=\"heading\" [ngClass]=\"'heading--' + color\">\n      @if (text) { {{ text }} } @else { <ng-content /> }\n    </h6>\n  }\n}\n\n"
         }
     ],
     "modules": [],
@@ -169,7 +378,52 @@
             }
         ],
         "functions": [],
-        "typealiases": [],
+        "typealiases": [
+            {
+                "name": "BannerScheme",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"primary\" | \"secondary\" | \"accent\"",
+                "file": "src/app/frontend/recipes/banner/banner.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            },
+            {
+                "name": "ButtonScheme",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"primary\" | \"secondary\" | \"accent\" | \"primary-outline\" | \"secondary-outline\" | \"accent-outline\"",
+                "file": "src/app/components/button/button.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            },
+            {
+                "name": "HeadingColor",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"default\" | \"primary\" | \"muted\" | \"inherit\"",
+                "file": "src/app/components/heading/heading.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            },
+            {
+                "name": "HeadingTag",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+                "file": "src/app/components/heading/heading.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            }
+        ],
         "enumerations": [],
         "groupedVariables": {
             "src/app/app.config.ts": [
@@ -199,7 +453,58 @@
         },
         "groupedFunctions": {},
         "groupedEnumerations": {},
-        "groupedTypeAliases": {}
+        "groupedTypeAliases": {
+            "src/app/frontend/recipes/banner/banner.component.ts": [
+                {
+                    "name": "BannerScheme",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"primary\" | \"secondary\" | \"accent\"",
+                    "file": "src/app/frontend/recipes/banner/banner.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                }
+            ],
+            "src/app/components/button/button.component.ts": [
+                {
+                    "name": "ButtonScheme",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"primary\" | \"secondary\" | \"accent\" | \"primary-outline\" | \"secondary-outline\" | \"accent-outline\"",
+                    "file": "src/app/components/button/button.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                }
+            ],
+            "src/app/components/heading/heading.component.ts": [
+                {
+                    "name": "HeadingColor",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"default\" | \"primary\" | \"muted\" | \"inherit\"",
+                    "file": "src/app/components/heading/heading.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                },
+                {
+                    "name": "HeadingTag",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+                    "file": "src/app/components/heading/heading.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                }
+            ]
+        }
     },
     "routes": {
         "name": "<root>",
@@ -207,7 +512,7 @@
         "children": []
     },
     "coverage": {
-        "count": 0,
+        "count": 2,
         "status": "low",
         "files": [
             {
@@ -245,7 +550,65 @@
                 "linktype": "component",
                 "name": "ButtonComponent",
                 "coveragePercent": 0,
-                "coverageCount": "0/2",
+                "coverageCount": "0/3",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/button/button.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "ButtonScheme",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/heading/heading.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "HeadingComponent",
+                "coveragePercent": 25,
+                "coverageCount": "1/4",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/heading/heading.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "HeadingColor",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/heading/heading.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "HeadingTag",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/frontend/recipes/banner/banner.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "BannerComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/6",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/frontend/recipes/banner/banner.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "BannerScheme",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
                 "status": "low"
             },
             {

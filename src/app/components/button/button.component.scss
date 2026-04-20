@@ -1,12 +1,51 @@
 @use 'index' as *;
 
-button {
+.btn {
   padding: $spacing-sm $spacing-md;
-  font-size: 16px;
-  background-color: $btn-primary-bg;
-  color: white;
-  border: none;
-  border-radius: 4px;
+  font-size: $fs-base;
+  border-radius: $spacing-xxs;
   cursor: pointer;
   transition: background-color 0.3s ease;
+}
+
+.btn--primary {
+  background-color: $btn-primary-bg;
+  color: $btn-primary-text;
+  border: 1px solid transparent;
+}
+
+.btn--secondary {
+  background-color: $btn-secondary-bg;
+  color: $btn-secondary-text;
+  border: 1px solid transparent;
+}
+
+.btn--accent {
+  background-color: $btn-accent-bg;
+  color: $btn-accent-text;
+  border: 1px solid transparent;
+}
+
+.btn--primary-outline {
+  background-color: $btn-primary-outline-bg;
+  color: $btn-primary-outline-text;
+  border: 1px solid $btn-primary-outline-border;
+}
+
+.btn--secondary-outline {
+  background-color: $btn-secondary-outline-bg;
+  color: $btn-secondary-outline-text;
+  border: 1px solid $btn-secondary-outline-border;
+}
+
+.btn--accent-outline {
+  background-color: $btn-accent-outline-bg;
+  color: $btn-accent-outline-text;
+  border: 1px solid $btn-accent-outline-border;
+}
+
+.btn--light {
+  background-color: $btn-light-bg;
+  color: $btn-light-text;
+  border: 1px solid $btn-light-border;
 }

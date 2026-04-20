@@ -1,0 +1,64 @@
+@use 'index' as *;
+
+.banner {
+  display: flex;
+  gap: $spacing-md;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md;
+  background: $banner-bg;
+  border: 1px solid $banner-border;
+  border-radius: $spacing-xs;
+  color: $banner-text;
+}
+
+@media (max-width: $bp-sm) {
+  .banner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .banner__cta {
+    width: 100%;
+  }
+
+  .banner__cta :is(button, .btn) {
+    width: 100%;
+  }
+}
+
+.banner--primary {
+  background: $banner-primary-bg;
+  border-color: $banner-primary-border;
+  color: $banner-primary-text;
+}
+
+.banner--secondary {
+  background: $banner-secondary-bg;
+  border-color: $banner-secondary-border;
+  color: $banner-secondary-text;
+}
+
+.banner--accent {
+  background: $banner-accent-bg;
+  border-color: $banner-accent-border;
+  color: $banner-accent-text;
+}
+
+.banner__content {
+  display: grid;
+  gap: $spacing-xxs;
+}
+
+.banner__message {
+  margin: 0;
+  font-family: $body-font-family;
+  font-size: $fs-sm;
+  color: inherit;
+}
+
+.banner__cta {
+  flex: 0 0 auto;
+}
+

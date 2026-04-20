@@ -1,10 +1,66 @@
 // 1. Primitive Tokens (The "Ingredients")
+$color-white: #ffffff;
 $color-purple-500: #6366f1;
+$color-teal-500: #14b8a6;
+$color-amber-500: #f59e0b;
 $color-gray-100: #f3f4f6;
+$color-gray-200: #e5e7eb;
+$color-gray-500: #6b7280;
+$color-gray-900: #111827;
+
+$color-primary: $color-purple-500;
+$color-secondary: $color-teal-500;
+$color-accent: $color-amber-500;
 
 // 2. Functional Tokens (The "Recipes")
 // These are what your components should actually use.
-$btn-primary-bg: $color-purple-500;
-$btn-primary-text: #ffffff;
-$card-border-color: $color-purple-500;
-$card-bg-color: #ffffff;
+$btn-primary-bg: $color-primary;
+$btn-primary-text: $color-white;
+
+$btn-secondary-bg: $color-secondary;
+$btn-secondary-text: $color-white;
+
+$btn-accent-bg: $color-accent;
+$btn-accent-text: $color-gray-900;
+
+$btn-primary-outline-bg: transparent;
+$btn-primary-outline-text: $color-primary;
+$btn-primary-outline-border: $color-primary;
+
+$btn-secondary-outline-bg: transparent;
+$btn-secondary-outline-text: $color-secondary;
+$btn-secondary-outline-border: $color-secondary;
+
+$btn-accent-outline-bg: transparent;
+$btn-accent-outline-text: $color-gray-900;
+$btn-accent-outline-border: $color-accent;
+
+$btn-light-bg: $color-white;
+$btn-light-text: $color-gray-900;
+$btn-light-border: $color-gray-200;
+
+$text-default: $color-gray-900;
+$text-muted: $color-gray-500;
+
+$heading-default-text: $text-default;
+$heading-muted-text: $text-muted;
+$heading-primary-text: $color-primary;
+
+$banner-bg: $color-gray-100;
+$banner-border: $color-gray-200;
+$banner-text: $text-default;
+$banner-accent: $color-primary;
+
+$banner-primary-bg: $color-primary;
+$banner-primary-text: $color-white;
+$banner-primary-border: $color-primary;
+
+$banner-secondary-bg: $color-secondary;
+$banner-secondary-text: $color-white;
+$banner-secondary-border: $color-secondary;
+
+$banner-accent-bg: $color-accent;
+$banner-accent-text: $color-gray-900;
+$banner-accent-border: $color-accent;
+
+
